@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0d">
+<!-- 這個檔案由 design/invite_landing/build.js 產生，要改請改產生器再重跑 -->
+<title>PULLUP 語言交換 邀請</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PULLUP">
+<meta property="og:title" content="PULLUP 語言交換｜朋友揪你一起練口說">
+<meta property="og:description" content="點開用 PULLUP 進房，或打開 PULLUP 點 🚪 輸入房號">
+<meta property="og:url" content="https://pullup-official.github.io/r/language_exchange/">
+<meta property="og:image" content="https://pullup-official.github.io/r/language_exchange/og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PULLUP 語言交換｜朋友揪你一起練口說">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* 黑底、靠左、大字，比照 app 內的邀請卡和限動海報；主色只在英文小標、短線、按鈕 */
+@font-face { font-family: Anton; src: url(/r/anton.ttf); font-display: swap; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0b0b0d;
+  color: #f2f2f2;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+main { width: 100%; max-width: 380px; margin: 0 auto; padding: 28px 24px 40px; }
+p { margin: 0; }
+.brand { font-family: Anton, Impact, sans-serif; font-size: 17px; letter-spacing: 4px; }
+.brand i { font-style: normal; font-size: 11px; letter-spacing: 3px; margin-left: 9px; color: #FF6F61; }
+.ic { display: block; width: 96px; height: 96px; margin: 18px 0 0 -6px; transform: rotate(-8deg); }
+.name { display: block; width: 100%; max-width: 332px; height: auto; margin-top: 8px; }
+.join { font-family: Anton, Impact, sans-serif; font-size: 46px; letter-spacing: 4px; line-height: 1.1; margin-top: 28px; }
+.bar { width: 32px; height: 3px; background: #FF6F61; margin-top: 14px; }
+.lead { font-size: 16px; font-weight: 800; color: rgba(255,255,255,.75); margin-top: 10px; }
+.cl { font-size: 11px; font-weight: 700; letter-spacing: 3px; color: rgba(255,255,255,.38); margin-top: 26px; }
+.code { font-family: Anton, Impact, sans-serif; font-size: 48px; letter-spacing: 6px; line-height: 1.15; margin-top: 2px; }
+.open {
+  display: block;
+  margin-top: 20px;
+  background: #FF6F61;
+  color: #000;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 12px;
+  padding: 17px 0;
+}
+.hint { color: rgba(255,255,255,.38); font-size: 13px; line-height: 1.8; margin-top: 22px; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">PULLUP<i>LANGUAGE EXCHANGE</i></p>
+  <img class="ic" src="icon.png" alt="">
+  <img class="name" src="name.png" alt="語言交換" width="332" height="56">
+  <div class="bar"></div>
+  <p class="lead">朋友揪你一起練口說</p>
+  <p class="cl">房號</p>
+  <p class="code" id="code">------</p>
+  <!-- Android：intent 連結叫起 PULLUP（LINE 等 app 的內建瀏覽器不會自動跳 app，靠這顆按鈕）。iPhone、電腦不顯示 -->
+  <a class="open hidden" id="open" href="#">用 PULLUP 打開</a>
+  <p class="hint">還沒有 PULLUP？即將在 Google Play 上架<br>裝好、註冊完，回來再點一次這個連結就能進房</p>
+</main>
+<script>
+(function () {
+  // 房號：6 碼英文數字（房號字元見 app 的 *_engine.dart _roomCodeChars），其他一律不顯示
+  var raw = new URLSearchParams(window.location.search).get('c') || '';
+  var code = raw.trim().toUpperCase();
+  if (!/^[A-Z0-9]{6}$/.test(code)) return;
+  document.getElementById('code').textContent = code;
+  if (/Android/i.test(navigator.userAgent)) {
+    var open = document.getElementById('open');
+    open.href = 'intent://pullup-official.github.io/r/language_exchange/?c=' + code +
+      '#Intent;scheme=https;package=com.clawsj.pullup;end';
+    open.classList.remove('hidden');
+  }
+})();
+</script>
+</body>
+</html>
